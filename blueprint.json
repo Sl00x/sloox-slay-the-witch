@@ -37,8 +37,8 @@
   {
    "id": "hud",
    "type": "draw.text",
-   "x": 620,
-   "y": 40,
+   "x": 1348,
+   "y": -28,
    "props": {
     "text": "",
     "x": 6,
@@ -59,8 +59,8 @@
   {
    "id": "join",
    "type": "text.join",
-   "x": 330,
-   "y": 483,
+   "x": -44,
+   "y": 416,
    "props": {
     "a": "Pièces : ",
     "b": ""
@@ -208,6 +208,13 @@
     "freq": 880,
     "duration": 0.06
    }
+  },
+  {
+   "id": "once_bn13",
+   "type": "flow.once",
+   "x": 712,
+   "y": 558,
+   "props": {}
   }
  ],
  "links": [
