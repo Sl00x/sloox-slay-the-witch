@@ -1,0 +1,25 @@
+{
+  "slug": "slay-the-witch",
+  "title": "slay-the-witch",
+  "tagline": "Une accroche courte.",
+  "description": "Deux phrases pour donner envie : ce qu'on fait, ce qu'on gagne.",
+  "genres": [
+    "Arcade"
+  ],
+  "mode": "solo",
+  "players": {
+    "min": 1,
+    "max": 1
+  },
+  "view": "top-down",
+  "renderer": "2d",
+  "cover": "cover.svg",
+  "releasedAt": "2026-12-01",
+  "draft": false,
+  "controls": [
+    {
+      "keys": "Flèches / ZQSD",
+      "action": "Se déplacer"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" width="640" height="520" shape-rendering="crispEdges">
+  <rect width="160" height="130" fill="#14121c"/>
+  <rect x="0" y="96" width="160" height="34" fill="#1f1a2e"/>
+  <rect x="34" y="70" width="12" height="12" fill="#ff5a9c"/>
+  <circle cx="96" cy="52" r="5" fill="#ffd166"/>
+  <circle cx="122" cy="80" r="5" fill="#ffd166"/>
+  <circle cx="70" cy="30" r="5" fill="#ffd166"/>
+  <text x="8" y="16" fill="#f4f2f8" font-family="sans-serif" font-size="10" font-weight="700">slay-the-witch</text>
+</svg>

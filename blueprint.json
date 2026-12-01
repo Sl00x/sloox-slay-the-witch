@@ -1,0 +1,335 @@
+{
+ "version": 1,
+ "settings": {
+  "width": 320,
+  "height": 180,
+  "background": "#14121c"
+ },
+ "variables": [
+  {
+   "name": "pieces",
+   "value": 0
+  }
+ ],
+ "nodes": [
+  {
+   "id": "start",
+   "type": "event.start",
+   "x": 40,
+   "y": 40,
+   "props": {}
+  },
+  {
+   "id": "player",
+   "type": "entity.spawn",
+   "x": 330,
+   "y": 40,
+   "props": {
+    "tag": "joueur",
+    "shape": "rect",
+    "color": "#ff5a9c",
+    "w": 10,
+    "h": 10,
+    "x": 150,
+    "y": 85
+   }
+  },
+  {
+   "id": "hud",
+   "type": "draw.text",
+   "x": 620,
+   "y": 40,
+   "props": {
+    "text": "",
+    "x": 6,
+    "y": 6,
+    "size": 8,
+    "color": "#f4f2f8"
+   }
+  },
+  {
+   "id": "get",
+   "type": "var.get",
+   "x": 40,
+   "y": 483,
+   "props": {
+    "name": "pieces"
+   }
+  },
+  {
+   "id": "join",
+   "type": "text.join",
+   "x": 330,
+   "y": 483,
+   "props": {
+    "a": "Pièces : ",
+    "b": ""
+   }
+  },
+  {
+   "id": "tick",
+   "type": "event.tick",
+   "x": 40,
+   "y": 698,
+   "props": {}
+  },
+  {
+   "id": "find",
+   "type": "entity.find",
+   "x": 40,
+   "y": 909,
+   "props": {
+    "tag": "joueur"
+   }
+  },
+  {
+   "id": "axis",
+   "type": "input.axis",
+   "x": 40,
+   "y": 1094,
+   "props": {}
+  },
+  {
+   "id": "mx",
+   "type": "math.multiply",
+   "x": 330,
+   "y": 909,
+   "props": {
+    "a": 0,
+    "b": 90
+   }
+  },
+  {
+   "id": "my",
+   "type": "math.multiply",
+   "x": 330,
+   "y": 1094,
+   "props": {
+    "a": 0,
+    "b": 90
+   }
+  },
+  {
+   "id": "vel",
+   "type": "entity.setVelocity",
+   "x": 330,
+   "y": 698,
+   "props": {
+    "vx": 0,
+    "vy": 0
+   }
+  },
+  {
+   "id": "keep",
+   "type": "entity.keepInside",
+   "x": 620,
+   "y": 698,
+   "props": {}
+  },
+  {
+   "id": "timer",
+   "type": "event.timer",
+   "x": 40,
+   "y": 1309,
+   "props": {
+    "seconds": 1.2
+   }
+  },
+  {
+   "id": "rx",
+   "type": "math.random",
+   "x": 40,
+   "y": 1684,
+   "props": {
+    "min": 8,
+    "max": 300,
+    "integer": true
+   }
+  },
+  {
+   "id": "ry",
+   "type": "math.random",
+   "x": 40,
+   "y": 1937,
+   "props": {
+    "min": 20,
+    "max": 165,
+    "integer": true
+   }
+  },
+  {
+   "id": "coin",
+   "type": "entity.spawn",
+   "x": 330,
+   "y": 1309,
+   "props": {
+    "tag": "piece",
+    "shape": "circle",
+    "color": "#ffd166",
+    "w": 8,
+    "h": 8,
+    "x": 0,
+    "y": 0
+   }
+  },
+  {
+   "id": "hit",
+   "type": "event.collision",
+   "x": 40,
+   "y": 2220,
+   "props": {
+    "tagA": "joueur",
+    "tagB": "piece"
+   }
+  },
+  {
+   "id": "destroy",
+   "type": "entity.destroy",
+   "x": 330,
+   "y": 2220,
+   "props": {}
+  },
+  {
+   "id": "add",
+   "type": "var.add",
+   "x": 620,
+   "y": 2220,
+   "props": {
+    "name": "pieces",
+    "amount": 1
+   }
+  },
+  {
+   "id": "beep",
+   "type": "sound.beep",
+   "x": 910,
+   "y": 2220,
+   "props": {
+    "freq": 880,
+    "duration": 0.06
+   }
+  }
+ ],
+ "links": [
+  {
+   "from": "start",
+   "fromPin": "then",
+   "to": "player",
+   "toPin": "exec"
+  },
+  {
+   "from": "player",
+   "fromPin": "then",
+   "to": "hud",
+   "toPin": "exec"
+  },
+  {
+   "from": "get",
+   "fromPin": "value",
+   "to": "join",
+   "toPin": "b"
+  },
+  {
+   "from": "join",
+   "fromPin": "value",
+   "to": "hud",
+   "toPin": "text"
+  },
+  {
+   "from": "tick",
+   "fromPin": "then",
+   "to": "vel",
+   "toPin": "exec"
+  },
+  {
+   "from": "vel",
+   "fromPin": "then",
+   "to": "keep",
+   "toPin": "exec"
+  },
+  {
+   "from": "find",
+   "fromPin": "entity",
+   "to": "vel",
+   "toPin": "entity"
+  },
+  {
+   "from": "find",
+   "fromPin": "entity",
+   "to": "keep",
+   "toPin": "entity"
+  },
+  {
+   "from": "axis",
+   "fromPin": "x",
+   "to": "mx",
+   "toPin": "a"
+  },
+  {
+   "from": "axis",
+   "fromPin": "y",
+   "to": "my",
+   "toPin": "a"
+  },
+  {
+   "from": "mx",
+   "fromPin": "value",
+   "to": "vel",
+   "toPin": "vx"
+  },
+  {
+   "from": "my",
+   "fromPin": "value",
+   "to": "vel",
+   "toPin": "vy"
+  },
+  {
+   "from": "timer",
+   "fromPin": "then",
+   "to": "coin",
+   "toPin": "exec"
+  },
+  {
+   "from": "rx",
+   "fromPin": "value",
+   "to": "coin",
+   "toPin": "x"
+  },
+  {
+   "from": "ry",
+   "fromPin": "value",
+   "to": "coin",
+   "toPin": "y"
+  },
+  {
+   "from": "hit",
+   "fromPin": "then",
+   "to": "destroy",
+   "toPin": "exec"
+  },
+  {
+   "from": "hit",
+   "fromPin": "b",
+   "to": "destroy",
+   "toPin": "entity"
+  },
+  {
+   "from": "destroy",
+   "fromPin": "then",
+   "to": "add",
+   "toPin": "exec"
+  },
+  {
+   "from": "add",
+   "fromPin": "then",
+   "to": "beep",
+   "toPin": "exec"
+  },
+  {
+   "from": "beep",
+   "fromPin": "then",
+   "to": "hud",
+   "toPin": "exec"
+  }
+ ]
+}
